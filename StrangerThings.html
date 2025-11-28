@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Stranger Things — S5 | Landing</title>
+
+<!-- Google fonts (used for headline and UI) -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-1: #120300;       
+    --bg-2: #2b0f00;       
+    --accent: #ff6a00;     
+    --accent-2: #ff9a3d;   
+    --muted: #cfc6bf;
+    --glass: rgba(255,255,255,0.04);
+    --danger: #ff3b00;
+    --max-width: 1200px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:var(--muted);
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(255,106,0,0.06), transparent 6%),
+                radial-gradient(1000px 500px at 90% 90%, rgba(255,154,61,0.04), transparent 8%),
+                linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+  }
+
+  .hero{
+    width:100%;
+    max-width:var(--max-width);
+    margin:0 auto;
+    position:relative;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:36px;
+    align-items:center;
+  }
+
+  .poster {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
+    border-radius:14px;
+    padding:28px;
+    position:relative;
+    overflow:hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .poster .art {
+    width:100%;
+    height:540px;
+    border-radius:10px;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.6)),
+      linear-gradient(120deg, rgba(255,106,0,0.05), rgba(255,154,61,0.02)),
+      url('') center/cover no-repeat;
+    display:flex;
+    align-items:flex-end;
+    padding:22px;
+    gap:12px;
+    box-shadow: inset 0 80px 120px rgba(0,0,0,0.6);
+  }
+
+  .art:empty{
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.6));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: rgba(255,255,255,0.08);
+    font-size:28px;
+    letter-spacing:6px;
+  }
+
+  .badge {
+    font-family: "Anton", sans-serif;
+    font-size:22px;
+    color:#0a0a0a;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    padding:10px 14px;
+    border-radius:8px;
+    box-shadow:0 6px 20px rgba(255,106,0,0.12);
+    transform:translateY(-6px);
+    display:inline-block;
+  }
+
+  .info {
+    padding:28px;
+    border-radius:14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.05));
+    border: 1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    min-height:480px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .title {
+    font-family: "Anton", sans-serif;
+    font-size:64px;
+    line-height:1;
+    letter-spacing:6px;
+    color:var(--accent-2);
+    text-transform:uppercase;
+    margin:6px 0 12px 0;
+    position:relative;
+    display:inline-block;
+    filter: drop-shadow(0 8px 24px rgba(255,106,0,0.12));
+  }
+
+  .title::before, .title::after{
+    content:attr(data-text);
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    clip-path:polygon(0 0,100% 0,100% 40%,0 40%);
+    opacity:0.9;
+    transform:translate(0,0);
+    mix-blend-mode:screen;
+  }
+  .title::before{ color: #ffb07a; transform:translate(-2px,-2px); animation:glitch 2.6s infinite linear; }
+  .title::after{ color: #e85b00; transform:translate(2px,2px); animation:glitch2 3.1s infinite linear; }
+
+  @keyframes glitch {
+    0%{transform:translate(-2px,-2px) skewX(-2deg)}
+    20%{transform:translate(4px,2px) skewX(2deg)}
+    40%{transform:translate(-1px,0)}
+    60%{transform:translate(2px,-3px)}
+    80%{transform:translate(-3px,1px)}
+    100%{transform:translate(-2px,-2px)}
+  }
+  @keyframes glitch2 {
+    0%{transform:translate(2px,2px) skewX(2deg)}
+    20%{transform:translate(-3px,1px)}
+    40%{transform:translate(1px,0)}
+    60%{transform:translate(-2px,3px)}
+    80%{transform:translate(3px,-1px)}
+    100%{transform:translate(2px,2px)}
+  }
+
+  .subtitle{
+    color: rgba(255,255,255,0.6);
+    margin:6px 0 18px 0;
+    font-size:16px;
+  }
+
+  .meta{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:18px 0;
+  }
+  .pill{
+    background:var(--glass);
+    color:var(--muted);
+    padding:8px 12px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,0.03);
+    font-size:14px;
+  }
+
+  .cta {
+    margin-top:26px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+
+  .btn-watch{
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border: none;
+    color:#0a0a0a;
+    font-weight:700;
+    padding:14px 26px;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow: 0 10px 40px rgba(255,106,0,0.12), 0 0 24px rgba(255,154,61,0.08);
+    transition: transform .18s ease, box-shadow .18s ease;
+    text-decoration:none;
+    display:inline-flex;
+    gap:12px;
+    align-items:center;
+  }
+
+  .btn-watch:hover{ transform:translateY(-4px) scale(1.01); box-shadow: 0 18px 60px rgba(255,106,0,0.18); }
+  .btn-watch:active{ transform:translateY(-1px) scale(.995); }
+
+  .btn-trailer{
+    background:transparent;
+    color:var(--muted);
+    border:1px solid rgba(255,255,255,0.06);
+    padding:10px 18px;
+    border-radius:10px;
+    font-size:14px;
+    text-decoration:none;
+  }
+
+  .desc{
+    margin-top:18px;
+    font-size:15px;
+    color: rgba(255,255,255,0.68);
+    line-height:1.6;
+  }
+
+  .scanlines{
+    pointer-events:none;
+    position:absolute;
+    inset:0;
+    background-image:linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.08));
+    mix-blend-mode:overlay;
+    opacity:0.18;
+    z-index:6;
+  }
+  .grain{
+    position:absolute; inset:0; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="3" height="3"><rect width="3" height="3" fill="%23000000" fill-opacity="0.02"/></svg>');
+    opacity:0.6;
+    z-index:7;
+    pointer-events:none;
+  }
+
+  .glow-line{
+    position:absolute;
+    width:140%;
+    height:220px;
+    left:-20%;
+    top:-90px;
+    background:linear-gradient(90deg, transparent, rgba(255,154,61,0.06), transparent);
+    transform:skewY(-6deg);
+    animation:slide 9s linear infinite;
+    z-index:1;
+    pointer-events:none;
+  }
+  @keyframes slide {
+    0%{ transform:translateX(-100%) skewY(-6deg)}
+    100%{ transform:translateX(100%) skewY(-6deg)}
+  }
+
+  @media (max-width:980px){
+    .hero{ grid-template-columns: 1fr; gap:18px }
+    .poster .art{ height:420px }
+    .info{ min-height:unset }
+    .title{ font-size:44px }
+  }
+  @media (max-width:520px){
+    .poster .art{ height:320px }
+    .title{ font-size:32px }
+    .badge{ font-size:18px }
+    .hero{ padding:0 6px }
+  }
+
+  .legal{
+    font-size:12px;
+    color:rgba(255,255,255,0.26);
+    margin-top:18px;
+  }
+
+  .btn-watch::after{
+    content:'';
+    position:absolute;
+    left:0; right:0; top:0; bottom:0; border-radius:12px;
+    box-shadow: 0 0 0 6px rgba(255,106,0,0.03);
+    z-index:-1;
+    transition: box-shadow .3s linear;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="hero" role="main" aria-label="Stranger Things Season 5 landing">
+  <div class="poster" aria-hidden="false">
+    <div class="art" id="posterArt">
+      <div style="display:flex;flex-direction:column;align-items:flex-start;">
+        <span class="badge">S5</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:14px;align-items:center;margin-top:18px;">
+      <div style="flex:1">
+        <div style="font-weight:700;color:var(--muted);">NEW SEASON</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.58);margin-top:6px;">A darker chapter — something is coming.</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-weight:700;font-size:20px;color:var(--accent-2)">2025</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.46)">Season 5</div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="info">
+    <div class="glow-line" aria-hidden="true"></div>
+    <h1 class="title" data-text="STRANGER THINGS">STRANGER THINGS</h1>
+    <div class="subtitle">Season 5 — The world’s darker than you remember.</div>
+
+    <div class="meta" aria-hidden="true">
+      <div class="pill">Sci-Fi • Mystery</div>
+      <div class="pill">4 Episodes</div>
+      <div class="pill">Runtime: ~50–70m</div>
+    </div>
+
+    <div class="cta" role="region" aria-label="Call to action">
+      <a id="watchBtn" class="btn-watch" href="#" role="button" aria-label="Watch now">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="filter:drop-shadow(0 4px 12px rgba(0,0,0,0.45))">
+          <path d="M5 3v18l15-9L5 3z" fill="#080808"></path>
+        </svg>
+        Watch Now
+      </a>
+
+      <a class="btn-trailer" id="trailerBtn" href="https://youtu.be/gysfObBhaFE?si=4WSyoSEf6VhzO1fu" aria-label="Watch trailer">Watch Trailer</a>
+    </div>
+
+    <p class="desc">
+      A final season full of secrets, lost friends, and the thin line between worlds. Prepare for elevated stakes, new nightmares, and the answer to what lies beyond.
+    </p>
+
+    <div class="legal">This is a fan page / concept layout. Replace placeholder images and links with official artwork and valid streaming links if you have the rights to use them.</div>
+
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+  </aside>
+</div>
+
+<script>
+  // ---------- USER CUSTOMIZATION ----------
+  const WATCH_URL = "https://example.com/watch";    
+  const TRAILER_URL = "";
+  const POSTER_IMAGE = "https://images.justwatch.com/poster/320429069/s718/season-5.jpg";
+
+  document.getElementById('watchBtn').href = WATCH_URL;
+  document.getElementById('trailerBtn').href = TRAILER_URL;
+
+  if (POSTER_IMAGE) {
+    const art = document.getElementById('posterArt');
+    art.style.backgroundImage = `linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.6)), linear-gradient(120deg, rgba(255,106,0,0.05), rgba(255,154,61,0.02)), url('${POSTER_IMAGE}')`;
+    art.textContent = '';
+  }
+
+  function openHint(e, url){
+    if (!url || url === '#') {
+      e.preventDefault();
+      const prior = e.currentTarget.innerText;
+      e.currentTarget.innerText = 'Configure WATCH_URL';
+      setTimeout(()=> e.currentTarget.innerText = prior, 1400);
+    }
+  }
+  document.getElementById('watchBtn').addEventListener('click', (e)=> openHint(e, WATCH_URL));
+  document.getElementById('trailerBtn').addEventListener('click', (e)=> openHint(e, TRAILER_URL));
+
+  (function(){
+    const canvas = document.createElement('canvas');
+    canvas.style.pointerEvents = 'none';
+    canvas.style.position='fixed';
+    canvas.style.left=0; canvas.style.top=0;
+    canvas.style.width='100%'; canvas.style.height='100%';
+    canvas.style.zIndex=0;
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    let w, h, particles;
+
+    function resize(){ 
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      w = canvas.width = Math.floor(window.innerWidth * dpr);
+      h = canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.getContext('2d').scale(dpr, dpr);
+      initParticles();
+    }
+
+    function initParticles(){
+      particles = [];
+      const count = Math.max(20, Math.floor(window.innerWidth / 40));
+      for(let i=0;i<count;i++){
+        particles.push({
+          x: Math.random()*window.innerWidth,
+          y: Math.random()*window.innerHeight,
+          r: Math.random()*1.5 + 0.3,
+          vx: (Math.random()-0.5)*0.2,
+          vy: (Math.random()-0.5)*0.2,
+          alpha: 0.06 + Math.random()*0.16
+        });
+      }
+    }
+    function tick(){
+      ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+      for(const p of particles){
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < -10) p.x = window.innerWidth + 10;
+        if (p.x > window.innerWidth + 10) p.x = -10;
+        if (p.y < -10) p.y = window.innerHeight + 10;
+        if (p.y > window.innerHeight + 10) p.y = -10;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255,154,61,${p.alpha})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    tick();
+  })();
+</script>
+
+</body>
+</html>
